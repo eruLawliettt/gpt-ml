@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-from src.attention import MultiHeadAttention
+from attention import MultiHeadAttention
 
 class LayerNorm(nn.Module):
     def __init__(self, emb_dim):
@@ -67,7 +67,7 @@ class TransformerBlock(nn.Module):
         x = self.drop_shortcut(x)
         x = x + shortcut
         
-        return x 
+        return x
 
 class GPTModel(nn.Module):
     def __init__(self, cfg):
