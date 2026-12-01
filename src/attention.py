@@ -6,7 +6,7 @@ class MultiHeadAttention(nn.Module):
         super().__init__()
         assert (d_out % num_heads == 0), \
             'd_out must be divisible by num_heads'
-            
+        
         self.d_out = d_out
         self.num_heads = num_heads
         self.head_dim = d_out // num_heads
@@ -19,7 +19,7 @@ class MultiHeadAttention(nn.Module):
             'mask',
             torch.triu(torch.ones(context_length, context_length), diagonal=1)
         )
-        
+
     def forward(self, x):
         b, num_tokens, d_in = x.shape
         keys = self.W_key(x)
@@ -46,4 +46,3 @@ class MultiHeadAttention(nn.Module):
         
         context = self.out_proj(context)
         return context
-        
