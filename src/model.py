@@ -1,6 +1,6 @@
 import torch
 from torch import nn
-from attention import MultiHeadAttention
+from src.attention import MultiHeadAttention
 
 class LayerNorm(nn.Module):
     def __init__(self, emb_dim):
